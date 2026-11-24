@@ -1,5 +1,7 @@
 # @uilo/kit-sub-components
 
+[简体中文](https://github.com/UiloOrg/kit-sub-components/blob/main/README.md) | English
+
 Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
 ## Usage
