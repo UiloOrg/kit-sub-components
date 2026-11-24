@@ -1,16 +1,10 @@
 /**
- * 合并内部组件 props：内部配置先放，外层自有值覆盖，保护项直接丢弃。
+ * 合并内部组件 props：内部配置在前，外层自有值覆盖，外层此时已含组件自身 props 的计算结果。
  *
- * 保护项是复合组件独占的属性（如 `open`、`href`），调用方通过
- * `subComponents` 传入时不得生效，否则会绕过组件自身的状态机。
+ * 优先级从低到高为「内部组件默认值 → `subComponents.<key>.props` → 外层自有值」，
+ * 因此外层接管的属性天然不会被内部配置覆盖，不需要额外的保护项清单。
  */
 export const mergeSubProps = <T extends object>(
-  inner: Partial<T> | undefined,
-  own: T,
-  protectedKeys: readonly (keyof T)[] = [],
-): T => {
-  const extras = Object.fromEntries(
-    Object.entries(inner ?? {}).filter(([key]) => !protectedKeys.includes(key as keyof T)),
-  ) as Partial<T>;
-  return { ...extras, ...own };
-};
+  subProps: Partial<T> | undefined,
+  ownProps: T,
+): T => ({ ...(subProps ?? {}), ...ownProps });

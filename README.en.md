@@ -7,11 +7,14 @@ Shared implementation for composite-component pass-through: merges "inner sub-co
 ```ts
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 
-const merged = mergeSubProps(
-  props.subComponents?.link?.props,
-  { href, target, rel, variant, underline, disabled },
-  internals.link.protectedProps,
-);
+const merged = mergeSubProps(props.subComponents?.link?.props, {
+  href,
+  target,
+  rel,
+  variant,
+  underline,
+  disabled,
+});
 
 const events = mergeSubEvents(props.subComponents?.link?.events, {
   click: (event: MouseEvent) => void navigate(event),
@@ -20,13 +23,13 @@ const events = mergeSubEvents(props.subComponents?.link?.events, {
 
 ## Semantics
 
-| Function         | Rule                                                                       |
-| ---------------- | -------------------------------------------------------------------------- |
-| `mergeSubProps`  | Inner config first, component's own value wins; protected keys are dropped |
-| `mergeSubEvents` | Inner handler runs first, caller handler second; both run, append only     |
+| Function         | Rule                                                                         |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `mergeSubProps`  | Inner config first, component's own value wins; inner config only fills gaps |
+| `mergeSubEvents` | Inner handler runs first, caller handler second; both run, append only       |
 
-- Protected keys come from each component's `internals.ts`: attributes the composite owns (e.g. `open`, `href`) and the caller must not override.
-- Per-component manifests (inner component name, pass-through props/events/slots, protected keys) stay in the component repo.
+- Precedence: inner component defaults → `subComponents.<key>.props` → component's own value. Attributes the component controls must be set explicitly on the own side; no separate protected-key list is needed.
+- Per-component descriptions (inner component name, pass-through props/events/slots) belong to `meta.ts` / TSDoc, not to a standalone manifest file.
 
 ## Types
 

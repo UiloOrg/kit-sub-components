@@ -9,16 +9,16 @@ interface Props {
 }
 
 describe('mergeSubProps', () => {
-  it('内部配置被外层自有值覆盖', () => {
-    const merged = mergeSubProps<Props>({ label: 'inner', width: 1 }, { open: true, label: 'own' });
+  it('外层自有值覆盖内部配置', () => {
+    const merged = mergeSubProps<Props>(
+      { open: false, label: 'inner', width: 1 },
+      {
+        open: true,
+        label: 'own',
+      },
+    );
 
     expect(merged).toEqual({ open: true, label: 'own', width: 1 });
-  });
-
-  it('保护项不生效', () => {
-    const merged = mergeSubProps<Props>({ open: false, width: 2 }, { open: true }, ['open']);
-
-    expect(merged).toEqual({ open: true, width: 2 });
   });
 
   it('没有内部配置时返回自身值的副本', () => {
@@ -31,12 +31,12 @@ describe('mergeSubProps', () => {
   });
 
   it('不修改入参', () => {
-    const inner: Partial<Props> = { width: 1 };
+    const sub: Partial<Props> = { width: 1 };
     const own: Props = { open: false };
 
-    mergeSubProps(inner, own, ['open']);
+    mergeSubProps(sub, own);
 
-    expect(inner).toEqual({ width: 1 });
+    expect(sub).toEqual({ width: 1 });
     expect(own).toEqual({ open: false });
   });
 });

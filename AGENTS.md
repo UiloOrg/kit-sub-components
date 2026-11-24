@@ -4,7 +4,7 @@
 
 ## 差异
 
-- 定位：复合组件透传的共享实现，只包含 props/events 合并与保护项策略；不依赖 Vue、DOM 或 Node 能力。
+- 定位：复合组件透传的共享实现，只做 props/events 合并；不依赖 Vue、DOM 或 Node 能力。
 - 命令：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint`、`pnpm ci`。
 
 ## 强制读取
@@ -17,6 +17,6 @@
 ## 强制红线
 
 - 只做纯函数；不得引入 Vue、DOM、Node 依赖。
-- 组件特有清单（内部组件名、可透传项、保护项）留在各组件 `internals.ts`，不得进入本库。
-- 合并顺序或保护项语义变更，先改 `docs/uilo-rules/frontend/复合组件透传规范.md` 再改代码。
+- 合并优先级固定为「内部组件默认值 → `subComponents.<key>.props` → 外层自有值」；外层要接管的属性必须在自有值里显式给出。
+- 优先级语义变更，先改 `docs/uilo-rules/frontend/复合组件透传规范.md` 再改代码。
 - 测试只放 `tests/`；不得修改生成文件。
