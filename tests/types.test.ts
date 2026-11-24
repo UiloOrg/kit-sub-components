@@ -13,7 +13,7 @@ describe('EventHandlers', () => {
       change: (value) => {
         expectTypeOf(value).toEqualTypeOf<string>();
       },
-      opened: () => {},
+      opened: () => undefined,
     };
 
     expectTypeOf(handlers.change).toEqualTypeOf<((value: string) => void) | undefined>();

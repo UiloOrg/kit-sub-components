@@ -8,16 +8,16 @@ interface Events {
 }
 
 describe('mergeSubEvents', () => {
-  it('内部处理器先于调用方处理器执行', () => {
+  it('组件自身处理器先于调用方追加的处理器执行', () => {
     const calls: string[] = [];
     const merged = mergeSubEvents<Events>(
-      { close: (reason) => calls.push(`inner:${reason}`) },
-      { close: (reason) => calls.push(`user:${reason}`) },
+      { close: (reason) => calls.push(`sub:${reason}`) },
+      { close: (reason) => calls.push(`own:${reason}`) },
     );
 
     merged.close?.('escape');
 
-    expect(calls).toEqual(['inner:escape', 'user:escape']);
+    expect(calls).toEqual(['own:escape', 'sub:escape']);
   });
 
   it('只有内部处理器时保持原样', () => {
