@@ -1,10 +1,10 @@
 # @uilo/kit-sub-components
 
-简体中文 | [English](https://github.com/UiloOrg/kit-sub-components/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-sub-components/blob/main/README.zh-CN.md)
 
-复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。
+Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
-## 使用
+## Usage
 
 ```ts
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
@@ -23,16 +23,16 @@ const events = mergeSubEvents(props.subComponents?.link?.events, {
 });
 ```
 
-## 语义
+## Semantics
 
-| 函数             | 规则                                                         |
-| ---------------- | ------------------------------------------------------------ |
-| `mergeSubProps`  | 内部配置在前，组件自身值覆盖；外层未写的属性才走内部配置     |
-| `mergeSubEvents` | 内部处理器先执行，调用方处理器随后；两者都执行、只追加不替换 |
+| Function         | Rule                                                                         |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `mergeSubProps`  | Inner config first, component's own value wins; inner config only fills gaps |
+| `mergeSubEvents` | Inner handler runs first, caller handler second; both run, append only       |
 
-- 优先级：内部组件默认值 → `subComponents.<key>.props` → 外层自有值；外层要接管的属性必须显式给出，不需要额外的保护项清单。
-- 组件特有的内部组件名、可透传 props/events/slots 说明属于文档口径，写在组件 `meta.ts` / TSDoc，不再维护独立清单文件。
+- Precedence: inner component defaults → `subComponents.<key>.props` → component's own value. Attributes the component controls must be set explicitly on the own side; no separate protected-key list is needed.
+- Per-component descriptions (inner component name, pass-through props/events/slots) belong to `meta.ts` / TSDoc, not to a standalone manifest file.
 
-## 类型
+## Types
 
-`EventHandlers<E>` 把 `defineEmits` 的声明映射为同名处理函数集合，用于 `subComponents.*.events` 的类型约束。
+`EventHandlers<E>` maps a `defineEmits` declaration to a typed handler map for `subComponents.*.events`.
