@@ -1,6 +1,6 @@
 # @uilo/kit-sub-components — 基础库子项目规则
 
-> 共用规则：`docs/agents/core/`、`docs/agents/testing/`；本文件只写差异与强制项，不复制通用规则。
+> 共用规则：`docs/agents/core/`、`docs/agents/testing/`、`docs/agents/frontend/`；本文件只写差异与强制项，不复制通用规则。
 
 ## 差异
 
@@ -14,6 +14,7 @@
 - `docs/agents/core/代码规范.md`
 - `docs/agents/core/函数拆分规范.md`
 - `docs/agents/testing/测试框架.md`
+- `docs/agents/frontend/复合组件透传规范.md`
 
 ## 强制红线
 
