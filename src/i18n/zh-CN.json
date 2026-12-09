@@ -1,0 +1,4 @@
+{
+  "meta.title": "复合组件透传",
+  "meta.description": "复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。"
+}

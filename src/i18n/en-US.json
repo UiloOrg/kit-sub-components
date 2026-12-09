@@ -1,0 +1,4 @@
+{
+  "meta.title": "Sub-components pass-through",
+  "meta.description": "Shared implementation for composite-component pass-through: merges \"inner sub-component config\" with the component's own props/events under fixed precedence."
+}
