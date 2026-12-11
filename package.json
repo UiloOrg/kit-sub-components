@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-sub-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Uilo 复合组件透传工具：内部组件 props/events 合并",
   "type": "module",
   "main": "./dist/index.js",
@@ -25,7 +25,6 @@
     "prepare": "simple-git-hooks",
     "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
     "ci": "uilo-ci",
-    "postinstall": "uilo-rules index --write",
     "changelog": "pnpm changelog:en && pnpm changelog:zh",
     "changelog:en": "conventional-changelog -p conventionalcommits -r 0 -o CHANGELOG.md",
     "changelog:zh": "conventional-changelog -p conventionalcommits -r 0 -n changelog.zh-CN.config.mjs -o CHANGELOG.zh-CN.md",
@@ -42,7 +41,7 @@
     "typescript": "^5.7.2",
     "vite": "^6.0.5",
     "vitest": "^2.1.8",
-    "@uilo/cli-publish": "^0.1.0",
+    "@uilo/cli-publish": "^0.1.1",
     "@uilo/config": "^0.2.0"
   },
   "engines": {
