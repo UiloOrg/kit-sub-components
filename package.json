@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-sub-components",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Uilo 复合组件透传工具：内部组件 props/events 合并",
   "type": "module",
   "main": "./dist/index.js",
@@ -41,7 +41,7 @@
     "typescript": "^5.7.2",
     "vite": "^6.0.5",
     "vitest": "^2.1.8",
-    "@uilo/cli-publish": "^0.1.1",
+    "@uilo/cli-publish": "^0.1.2",
     "@uilo/config": "^0.2.0"
   },
   "engines": {
