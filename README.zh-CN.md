@@ -13,10 +13,10 @@
 
 复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。
 
-- 分类：基础能力
-- 起始版本：0.1.0
+- 分类：通用
+- 起始版本：0.1.2
 - 仓库：[UiloOrg/kit-sub-components](https://github.com/UiloOrg/kit-sub-components)
-- 文档：[uilo.dev/zh-CN/components/kit-sub-components](https://uilo.dev/zh-CN/components/kit-sub-components)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/kit-sub-components](https://uiloorg.github.io/kit/zh-CN/components/kit-sub-components)
 
 ## 安装
 
