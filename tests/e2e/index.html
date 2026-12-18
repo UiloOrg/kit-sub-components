@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>E2E fixture</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1 id="lab-title">sub-components lab</h1>
+      <button id="run-props" type="button">合并 props</button>
+      <pre id="result-props" data-state="pending"></pre>
+      <button id="run-events" type="button">合并事件</button>
+      <pre id="result-events" data-state="pending"></pre>
+      <button id="event-trigger" type="button">触发事件</button>
+      <pre id="result-order" data-state="pending"></pre>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
