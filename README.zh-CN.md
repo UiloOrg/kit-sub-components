@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-sub-components/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
-
 复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。
 
 - 分类：通用

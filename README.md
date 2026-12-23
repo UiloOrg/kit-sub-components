@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-sub-components/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
-
 Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
 - Category: Commons
