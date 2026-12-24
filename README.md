@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-sub-components/blob/main
 Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
 - Category: Commons
-- Since: 0.1.2
 - Repository: [UiloOrg/kit-sub-components](https://github.com/UiloOrg/kit-sub-components)
 - Documentation: [uiloorg.github.io/kit/components/kit-sub-components](https://uiloorg.github.io/kit/components/kit-sub-components)
 
