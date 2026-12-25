@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -69,7 +69,7 @@ mergeSubEvents<H extends Record<string, (...args: never[]) => void>>(subEvents: 
 | `subEvents` | `Partial<H> \| undefined` | —       | —           |
 | `ownEvents` | `Partial<H>`              | —       | —           |
 
-**Returns**：`Partial<H>`
+**Returns**: `Partial<H>`
 
 #### `mergeSubProps`
 
@@ -82,7 +82,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 | `subProps` | `Partial<T> \| undefined` | —       | —           |
 | `ownProps` | `T`                       | —       | —           |
 
-**Returns**：`T`
+**Returns**: `T`
 
 ### Type definitions
 

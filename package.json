@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-sub-components",
   "version": "1.0.0",
-  "description": "Uilo 复合组件透传工具：内部组件 props/events 合并",
+  "description": "Uilo composite component pass-through utilities: merge internal component props and events",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

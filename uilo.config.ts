@@ -12,8 +12,8 @@ export default defineUiloConfig({
       sitePath: 'components/kit-sub-components',
       category: { 'zh-CN': '通用', 'en-US': 'Commons' },
       readmeBanner: {
-        light: './assets/uilo-kit-lockup.svg',
-        dark: './assets/uilo-kit-lockup-dark.svg',
+        light: '/brand/uilo-kit-lockup.svg',
+        dark: '/brand/uilo-kit-lockup-dark.svg',
         alt: 'Uilo Kit',
         width: 168,
       },
